@@ -1,0 +1,47 @@
+# pyproject.toml
+
+[project]
+name = "adk-telephony"
+version = "0.1.0"
+description = "A pluggable framework for connecting Google ADK voice agents to telephony providers."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" } # Assuming Apache 2.0 or similar
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+
+# Core dependencies required by the abstraction layer itself
+dependencies = [
+    "google-cloud-speech", # Placeholder for the actual ADK core dependency
+    "google-cloud-aiplatform", # Placeholder for Gemini Live dependency
+]
+
+[project.optional-dependencies]
+# Optional dependencies for specific providers.
+# Users can install these with `pip install adk-telephony[telnyx]`
+telnyx = [
+    "telnyx>=2.5.0",
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "websockets>=12.0",
+    "aiohttp>=3.9.0", # Often useful for async HTTP clients
+]
+twilio = [
+    "twilio>=8.9.0",
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "websockets>=12.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "requests>=2.31.0", # For testing webhooks
+    "httpx>=0.25.0",    # For async testing of FastAPI
+]
+
+[project.urls]
+"Homepage" = "https://github.com/gangchen03/adk-telephony"
+"Bug Tracker" = "https://github.com/gangchen03/adk-telephony/issues"
