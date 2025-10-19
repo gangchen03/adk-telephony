@@ -4,7 +4,7 @@ import pytest
 import asyncio
 from unittest.mock import AsyncMock, patch
 
-from adk.integrations.telnyx import TelnyxAdapter
+from adk.integrations.telnyx_adapter import TelnyxAdapter
 from adk.telephony.session import VoiceSession
 
 # Mark all tests in this file as asyncio
@@ -20,7 +20,7 @@ def adapter():
     return TelnyxAdapter(
         agent_factory=mock_agent_factory,
         telnyx_api_key="TEST_KEY",
-        webhook_base_url="https://test.host"
+        webhook_base_url="https://test.host",
     )
 
 async def test_on_session_start_creates_session(adapter: TelnyxAdapter):

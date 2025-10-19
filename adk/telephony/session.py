@@ -1,6 +1,7 @@
 # adk/telephony/session.py
 
 from adk.telephony.adapter import BaseTelephonyAdapter
+from typing import Callable, Awaitable
 import asyncio
 
 # This is a placeholder for the real Google ADK Agent

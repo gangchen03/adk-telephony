@@ -1,0 +1,46 @@
+Metadata-Version: 2.4
+Name: adk-telephony
+Version: 0.1.0
+Summary: A pluggable framework for connecting Google ADK voice agents to the PSTN.
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: fastapi
+Requires-Dist: pydantic-settings
+Provides-Extra: telnyx
+Requires-Dist: telnyx>=2.0.0; extra == "telnyx"
+Provides-Extra: dev
+Requires-Dist: uvicorn[standard]; extra == "dev"
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-asyncio; extra == "dev"
+Dynamic: license-file
+
+# ADK Telephony Integration Kit
+
+The Telephony Integration Kit for the Google Agent Development Kit (ADK). This project provides a pluggable framework for connecting Google ADK voice agents to the Public Switched Telephone Network (PSTN) via modern Communications Platforms as a Service (CPaaS).
+
+This allows you to build sophisticated, low-latency, streaming voice agents that users can interact with by dialing a standard phone number.
+
+## Features
+
+- **Provider-Agnostic Architecture:** A clean abstraction layer allows you to write your agent logic once and connect to any supported provider.
+- **Extensible:** Easily add new telephony providers by implementing a simple `BaseTelephonyAdapter` interface.
+- **Low-Latency Streaming:** Designed for real-time, bi-directional audio streaming required for natural conversational AI.
+- **Developer-Friendly:** Includes a runnable FastAPI example to get you started in minutes.
+
+## Installation
+
+The core framework has minimal dependencies. You must install the specific "extra" for the provider you wish to use.
+
+```bash
+# Install the core library and the Telnyx adapter
+pip install "adk-telephony[telnyx]"
+
+# Install the core library and the Twilio adapter (when available)
+pip install "adk-telephony[twilio]"
+
+# Install development dependencies for testing
+pip install "adk-telephony[dev]"

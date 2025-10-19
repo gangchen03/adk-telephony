@@ -1,0 +1,15 @@
+LICENSE
+README.md
+pyproject.toml
+adk/__init__.py
+adk/integrations/__init__.py
+adk/integrations/telnyx.py
+adk/telephony/__init__.py
+adk/telephony/adapter.py
+adk/telephony/session.py
+adk_telephony.egg-info/PKG-INFO
+adk_telephony.egg-info/SOURCES.txt
+adk_telephony.egg-info/dependency_links.txt
+adk_telephony.egg-info/requires.txt
+adk_telephony.egg-info/top_level.txt
+tests/test_telnyx_adapter.py

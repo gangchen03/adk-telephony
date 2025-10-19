@@ -1,0 +1,10 @@
+fastapi
+pydantic-settings
+
+[dev]
+uvicorn[standard]
+pytest
+pytest-asyncio
+
+[telnyx]
+telnyx>=2.0.0
